@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import SiteLayout from "../../components/site/SiteLayout";
-import MarkStory from "../../components/world/MarkStory";
+import HomePage from "../../components/home/HomePage";
 import { useLang } from "../../i18n/context";
 import { appReady } from "../../lib/ready";
 import { clearHash, scrollToEl } from "../../lib/smooth";
 
-/** Home - the company at a glance (MarkStory); each section leads on to its own page. */
+/** Home - the company at a glance (HomePage); each section leads on to its own page. */
 export default function Home() {
   const { lang } = useLang();
   const vi = lang === "vi";
@@ -39,6 +39,7 @@ export default function Home() {
 
   return (
     <SiteLayout
+      flush
       title={
         vi
           ? "KMK Technology | Đơn giản hóa doanh nghiệp của bạn"
@@ -50,7 +51,7 @@ export default function Home() {
           : "KMK Technology Co., Ltd. provides creative and reliable information technology solutions. Products: MEDIFAM, Digital Transformation."
       }
     >
-      <MarkStory />
+      <HomePage />
     </SiteLayout>
   );
 }

@@ -758,3 +758,45 @@ html.deck body {
     animation: none;
   }
 }
+
+/* Footer wordmark: the logo's blue in deep, true, bright and sky shades (no black or grey) drifts through every letter, each letter a beat behind the last (--d),
+   so a wave of colour keeps running across the name. */
+.wordmark-glyph {
+  background-image: linear-gradient(
+    115deg,
+    #1257b8 0%,
+    #2379e5 14%,
+    #6aaeff 28%,
+    #2379e5 42%,
+    #3f9bf2 56%,
+    #1b68cc 70%,
+    #8cc4ff 84%,
+    #1257b8 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 9s ease-in-out infinite;
+  animation-delay: calc(var(--d, 0) * -0.65s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-glyph {
+    animation: none;
+  }
+}
+
+/* How we work: the dashes along the path between the steps keep flowing onward */
+.build-flow {
+  animation: buildFlow 1.6s linear infinite;
+}
+@keyframes buildFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .build-flow {
+    animation: none;
+  }
+}
