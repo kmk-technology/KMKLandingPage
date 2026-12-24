@@ -1,5 +1,5 @@
 import { useEffect, type RefObject } from "react";
-import { countIn } from "../home/reveal";
+import { countIn, glideSections, REPLAY } from "../home/reveal";
 import { gsap, MOTION_OK, useGSAP } from "../../lib/gsap";
 import { appReady } from "../../lib/ready";
 
@@ -84,7 +84,7 @@ export function usePageMotion(
               y: 0,
               duration: 1.3,
               ease: "expo.out",
-              scrollTrigger: { trigger: h, start: "top 88%", once: true },
+              scrollTrigger: { trigger: h, start: "top 88%", toggleActions: REPLAY },
             },
           ),
         );
@@ -94,7 +94,7 @@ export function usePageMotion(
             opacity: 0,
             duration: 1.1,
             ease: "power3.out",
-            scrollTrigger: { trigger: n, start: "top 90%", once: true },
+            scrollTrigger: { trigger: n, start: "top 90%", toggleActions: REPLAY },
           }),
         );
         gsap.utils.toArray<HTMLElement>(".fade-group", el).forEach((g) =>
@@ -104,7 +104,7 @@ export function usePageMotion(
             duration: 1.2,
             stagger: 0.1,
             ease: "expo.out",
-            scrollTrigger: { trigger: g, start: "top 86%", once: true },
+            scrollTrigger: { trigger: g, start: "top 86%", toggleActions: REPLAY },
           }),
         );
         gsap.utils.toArray<HTMLElement>(".wipe", el).forEach((w) => {
@@ -131,7 +131,7 @@ export function usePageMotion(
             duration: 0.9,
             stagger: 0.07,
             ease: "back.out(1.7)",
-            scrollTrigger: { trigger: g, start: "top 85%", once: true },
+            scrollTrigger: { trigger: g, start: "top 85%", toggleActions: REPLAY },
           }),
         );
         gsap.utils.toArray<HTMLElement>(".tech-grid", el).forEach((g) =>
@@ -141,7 +141,7 @@ export function usePageMotion(
             duration: 0.8,
             ease: "power3.out",
             stagger: { grid: "auto", from: "start", amount: 0.7 },
-            scrollTrigger: { trigger: g, start: "top 85%", once: true },
+            scrollTrigger: { trigger: g, start: "top 85%", toggleActions: REPLAY },
           }),
         );
         gsap.utils.toArray<HTMLElement>(".cl-grid", el).forEach((g) =>
@@ -151,9 +151,10 @@ export function usePageMotion(
             duration: 0.9,
             ease: "expo.out",
             stagger: { each: 0.025, from: "random" },
-            scrollTrigger: { trigger: g, start: "top 85%", once: true },
+            scrollTrigger: { trigger: g, start: "top 85%", toggleActions: REPLAY },
           }),
         );
+        glideSections(el);
         countIn(el);
       });
     },

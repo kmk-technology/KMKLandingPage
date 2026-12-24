@@ -532,6 +532,24 @@ export const medicalClients: Client[] = [
 
 export const clientCount = corporateClients.length + medicalClients.length;
 
+/** Healthcare logos drawn on a transparent ground (the others carry a white box in the file). */
+const clearMedical = new Set([
+  "PKĐK Loukas Health Care",
+  "Queen Hospital",
+  "TIMEC",
+  "Meccare",
+  "Hoàng Khang Medical Center",
+  "Phú Lâm Medical Center",
+  "PKĐK Tâm An",
+  "PK Tĩnh Mạch Sài Gòn",
+]);
+/** Clients whose logos have no box behind them, so they can sit on any ground or turn white:
+ *  the enterprise clients first, then those healthcare providers. */
+export const clearLogos: Client[] = [
+  ...corporateClients,
+  ...medicalClients.filter((c) => clearMedical.has(c.name)),
+];
+
 // Facts derived from the lists above (never hard-coded).
 export const facts: { value: number; label: L }[] = [
   {

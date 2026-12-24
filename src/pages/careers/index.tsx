@@ -35,7 +35,7 @@ export default function CareersPage() {
   const h2 =
     "reveal-h font-display text-[clamp(1.9rem,1.4rem+1.6vw,2.75rem)] font-normal text-ink";
   const chip =
-    "inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 text-[0.9375rem] font-medium transition-colors";
+    "inline-flex min-h-[40px] items-center gap-2 rounded-[4px] px-4 text-[0.9375rem] font-medium transition-colors";
 
   return (
     <SiteLayout
@@ -50,8 +50,8 @@ export default function CareersPage() {
         {/* ================= title and team photo ================= */}
         <section className="pb-[clamp(4.5rem,11vh,7rem)] pt-[clamp(3.5rem,9vh,6rem)]">
           <div className="shell">
-            <div className="text-center">
-              <p className="page-in inline-flex items-center gap-2 rounded-full bg-brand-tint px-4 py-1.5 text-[0.875rem] font-medium text-brand">
+            <div>
+              <p className="page-in inline-flex h-[1.375rem] items-center gap-2 rounded-[4px] border border-ink/25 px-1.5 text-[0.6875rem] font-semibold uppercase leading-none text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                 {vi ? "Tuyển dụng" : "Careers"}
               </p>
@@ -71,14 +71,14 @@ export default function CareersPage() {
               <div className="page-in mt-8 flex flex-wrap justify-center gap-3">
                 <a
                   href="#jobs"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-white shadow-[0_12px_28px_-14px_rgba(35,121,229,0.9)] transition-colors hover:bg-brand-deep"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-brand px-6 text-[0.9375rem] font-medium text-white shadow-[0_12px_28px_-14px_rgba(35,121,229,0.9)] transition-colors hover:bg-brand-deep"
                 >
                   {vi ? "Xem vị trí đang tuyển" : "See open roles"}
                   <Icon name="arrowDown" />
                 </a>
                 <a
                   href={applyHref(undefined, vi)}
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-white px-6 text-[0.9375rem] font-medium text-ink ring-1 ring-ink/12 transition-colors hover:text-brand hover:ring-brand"
+                  className="inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-medium text-ink ring-1 ring-ink/12 transition-colors hover:text-brand hover:ring-brand"
                 >
                   <Icon name="mail" />
                   {vi ? "Gửi CV" : "Send your CV"}
@@ -86,7 +86,7 @@ export default function CareersPage() {
               </div>
             </div>
 
-            <div className="wipe mt-14 aspect-[16/9] overflow-hidden rounded-[2rem] bg-[#f5f6f8] sm:aspect-[21/9]">
+            <div className="wipe mt-14 aspect-[16/9] overflow-hidden rounded-[1rem] bg-[#f5f6f8] sm:aspect-[21/9]">
               <img
                 src="/about/team-1.webp"
                 alt={
@@ -108,7 +108,7 @@ export default function CareersPage() {
           className="pb-[clamp(4.5rem,11vh,7rem)]"
         >
           <div className="shell">
-            <div className="text-center">
+            <div>
               <h2 id="why-title" className={h2}>
                 {vi ? "Vì sao chọn " : "Why "}
                 <span className="text-brand">KMK</span>?
@@ -123,7 +123,7 @@ export default function CareersPage() {
               {perks.map((p) => (
                 <li
                   key={t(p.title)}
-                  className="spot rounded-[1.75rem] bg-[#f5f6f8] p-7 transition-colors duration-500 hover:bg-brand-tint"
+                  className="spot rounded-[0.75rem] bg-[#f5f6f8] p-7 transition-colors duration-500 hover:bg-brand-tint"
                 >
                   <span
                     aria-hidden="true"
@@ -150,7 +150,7 @@ export default function CareersPage() {
           className="scroll-mt-24 pb-[clamp(4.5rem,11vh,7rem)]"
         >
           <div className="shell">
-            <div className="text-center">
+            <div>
               <h2 id="jobs-title" className={h2}>
                 {vi ? "Vị trí " : "Open "}
                 <span className="text-brand">
@@ -204,7 +204,7 @@ export default function CareersPage() {
                 return (
                   <li
                     key={j.key}
-                    className={`overflow-hidden rounded-[1.5rem] border bg-white transition-[border-color,box-shadow] duration-500 ${isOpen ? "border-brand/30 shadow-[0_24px_50px_-34px_rgba(20,60,140,0.5)]" : "border-ink/[0.08] hover:border-brand/30"}`}
+                    className={`overflow-hidden rounded-[0.75rem] border bg-white transition-[border-color,box-shadow] duration-500 ${isOpen ? "border-brand/30 shadow-[0_24px_50px_-34px_rgba(20,60,140,0.5)]" : "border-ink/[0.08] hover:border-brand/30"}`}
                   >
                     <h3>
                       <button
@@ -298,7 +298,7 @@ export default function CareersPage() {
                             )}
                             <a
                               href={applyHref(t(j.title), vi)}
-                              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-brand px-5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-brand-deep"
+                              className="inline-flex min-h-[44px] items-center gap-2 rounded-[4px] bg-brand px-5 text-[0.9375rem] font-medium text-white transition-colors hover:bg-brand-deep"
                             >
                               {vi ? "Ứng tuyển ngay" : "Apply now"}
                               <Icon name="arrowRight" />
@@ -321,7 +321,7 @@ export default function CareersPage() {
           className="pb-[clamp(4.5rem,11vh,7rem)]"
         >
           <div className="shell">
-            <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(180deg,#f3f8ff_0%,#eaf2fe_100%)] px-[clamp(1.25rem,4vw,3.5rem)] py-[clamp(3rem,8vh,4.5rem)]">
+            <div className="relative overflow-hidden rounded-[1rem] bg-[linear-gradient(180deg,#f3f8ff_0%,#eaf2fe_100%)] px-[clamp(1.25rem,4vw,3.5rem)] py-[clamp(3rem,8vh,4.5rem)]">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-24 aspect-square w-[28rem] rounded-full border border-brand/10"
@@ -340,7 +340,7 @@ export default function CareersPage() {
                   return (
                     <li
                       key={t(s.title)}
-                      className={`tilt rounded-[1.5rem] p-7 ${last ? "bg-[linear-gradient(150deg,#2379e5,#1a5fc0)] text-white shadow-[0_30px_60px_-30px_rgba(35,121,229,0.9)]" : "bg-white shadow-[0_20px_50px_-35px_rgba(20,60,140,0.5)]"}`}
+                      className={`tilt rounded-[0.75rem] p-7 ${last ? "bg-[linear-gradient(150deg,#2379e5,#1a5fc0)] text-white shadow-[0_30px_60px_-30px_rgba(35,121,229,0.9)]" : "bg-white shadow-[0_20px_50px_-35px_rgba(20,60,140,0.5)]"}`}
                     >
                       <span
                         className={`font-display text-[2.5rem] font-medium leading-none ${last ? "text-white" : "text-brand"}`}
@@ -368,7 +368,7 @@ export default function CareersPage() {
         {/* ================= open application ================= */}
         <section
           aria-labelledby="cv-title"
-          className="mx-2 rounded-[2rem] bg-[#f5f6f8] py-[clamp(4.5rem,11vh,7rem)] sm:mx-4 lg:mx-6"
+          className="bg-[#f5f6f8] py-[clamp(4.5rem,11vh,7rem)]"
         >
           <div className="shell fade text-center">
             <h2
@@ -384,7 +384,7 @@ export default function CareersPage() {
             </p>
             <a
               href={applyHref(undefined, vi)}
-              className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand px-6 text-[0.9375rem] font-medium text-white shadow-[0_12px_28px_-14px_rgba(35,121,229,0.9)] transition-colors hover:bg-brand-deep"
+              className="mt-8 inline-flex min-h-[48px] items-center gap-2 rounded-[4px] bg-brand px-6 text-[0.9375rem] font-medium text-white shadow-[0_12px_28px_-14px_rgba(35,121,229,0.9)] transition-colors hover:bg-brand-deep"
             >
               <Icon name="mail" />
               {vi ? "Gửi CV ứng tuyển" : "Send your CV"}

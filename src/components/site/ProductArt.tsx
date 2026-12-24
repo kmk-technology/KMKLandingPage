@@ -5,14 +5,14 @@ import { tiles } from "./tiles";
 /** A photo of each product in use (16:9). */
 const productPhotos: Record<string, { src: string; alt: L }> = {
   medifam: {
-    src: "/products/photo-medifam.webp",
+    src: "/home/show-medifam.webp",
     alt: {
       vi: "Bác sĩ cùng bệnh nhân xem lịch khám trên Medifam",
       en: "A doctor and her patient checking appointments on Medifam",
     },
   },
   "digital-info": {
-    src: "/products/photo-digital-info.webp",
+    src: "/home/show-digital-info.webp",
     alt: {
       vi: "Hai đồng nghiệp xem quy trình phê duyệt tự động và báo cáo do trợ lý AI tạo",
       en: "Two colleagues reviewing an automated approval workflow and an AI-made report",

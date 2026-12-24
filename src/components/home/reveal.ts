@@ -51,3 +51,32 @@ export function countIn(scope: HTMLElement) {
     });
   });
 }
+
+/** Scroll setting for reveals that replay: they play coming in and rewind when scrolled back above. */
+export const REPLAY = "play none none reverse";
+
+/**
+ * Sections glide into place with the scroll: the content of every section after the first
+ * (the hero) starts a little lower and settles as the section's top travels up the screen,
+ * tied to the scroll position, so it moves both ways, smoothly. data-glide="off" opts out.
+ */
+export function glideSections(scope: HTMLElement) {
+  const sections = gsap.utils.toArray<HTMLElement>("section", scope).filter(
+    (s) => s.parentElement?.closest("section") === null && s.dataset.glide !== "off",
+  );
+  sections.slice(1).forEach((s) => {
+    const parts = [...s.children].filter(
+      (c) => getComputedStyle(c).position !== "absolute",
+    );
+    if (!parts.length) return;
+    gsap.fromTo(
+      parts,
+      { y: 60 },
+      {
+        y: 0,
+        ease: "none",
+        scrollTrigger: { trigger: s, start: "top bottom", end: "top 45%", scrub: 0.9 },
+      },
+    );
+  });
+}

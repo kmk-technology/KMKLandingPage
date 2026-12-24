@@ -27,7 +27,7 @@ export default function ProductsPage() {
   usePageMotion(root, [lang]);
 
   const btn =
-    "inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-4 text-[0.875rem] font-medium transition-colors";
+    "inline-flex min-h-[42px] items-center gap-1.5 rounded-[4px] px-4 text-[0.875rem] font-medium transition-colors";
 
   return (
     <SiteLayout
@@ -63,18 +63,18 @@ export default function ProductsPage() {
         {/* ================= products ================= */}
         <section
           aria-label={vi ? "Sản phẩm" : "Products"}
-          className="pb-[clamp(4.5rem,11vh,7rem)]"
+          className="pb-[clamp(4.5rem,11vh,7rem)] pt-[clamp(3rem,8vh,5rem)]"
         >
-          <ul className="shell fade-group grid gap-5 sm:grid-cols-2">
+          <ul className="shell fade-group grid gap-6 sm:grid-cols-2">
             {products.map((p, i) => (
               <li key={p.key}>
                 <PictureCard
                   as="article"
                   titleId={`pr-${p.key}`}
-                  ratio="aspect-[16/10]"
+                  ratio="aspect-[16/9]"
                   evenTitle={false}
                   picture={<ProductArt p={p} index={i} vi={vi} />}
-                  title={<span className="text-[1.5rem]">{p.name}</span>}
+                  title={<span className="text-[1.375rem]">{p.name}</span>}
                 >
                   <p className="mt-1 text-[0.9375rem] font-medium text-brand">
                     {t(p.category)}
